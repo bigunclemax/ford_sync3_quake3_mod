@@ -32,6 +32,7 @@ DEPENDENCY="CUSTOM_APPS_LOADER"
 FILES_DIR="${SCRIPT_DIR}/files/"
 ENGINE_ARCHIVE="${FILES_DIR}/engine/engine.tar.gz"
 GAME_DATA_DIR="${FILES_DIR}/game_data/ioquake3"
+BUNDLED_Q3="${GAME_DATA_DIR}/baseq3"
 
 USB0_MP="/fs/usb0"
 LOG_DIR="/tmp"
@@ -179,13 +180,13 @@ fi
 
 if [ -n "${BASEQ3_SRC}" ]; then
     MISSING_PAKS=""
-    for i in 0 1 2 3 4 5 6 7 8; do
+    for i in 0 1 2 3 4 5 6; do
         if ! has_pak "${BASEQ3_SRC}" "pak${i}.pk3"; then
             MISSING_PAKS="${MISSING_PAKS} pak${i}.pk3"
         fi
     done
     if [ -n "${MISSING_PAKS}" ]; then
-        output "ERROR Quake 3 game data incomplete: missing${MISSING_PAKS} in baseq3. pak0..pak6 are from retail Quake 3; pak7.pk3 and pak8.pk3 are from the free 1.32 point release." 4
+        output "ERROR Quake 3 game data incomplete: missing${MISSING_PAKS} in baseq3. Copy pak0.pk3..pak6.pk3 from your Quake 3 copy; pak7.pk3 and pak8.pk3 are included with the mod." 4
         installationTerminated
     fi
 fi
@@ -303,6 +304,16 @@ if [ -n "${MISSIONPACK_SRC}" ]; then
         installationTerminated
     fi
 fi
+
+# Point-release pak7/pak8 are bundled with the mod; add them if missing.
+for name in pak7.pk3 pak8.pk3; do
+    if [ -f "${BUNDLED_Q3}/${name}" ] && ! has_pak "${INSTALLATION_DIR}/baseq3" "${name}"; then
+        if ! cp -f "${BUNDLED_Q3}/${name}" "${INSTALLATION_DIR}/baseq3/"; then
+            output "ERROR Failed to copy bundled ${name}" 3
+            installationTerminated
+        fi
+    fi
+done
 
 if [ -f "${LOCAL_APP_PATH}/version.txt" ]; then
     cp -f "${LOCAL_APP_PATH}/version.txt" "${INSTALLATION_DIR}/version.txt"
