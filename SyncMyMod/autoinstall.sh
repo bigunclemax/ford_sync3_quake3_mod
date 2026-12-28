@@ -179,14 +179,8 @@ if [ -z "${BASEQ3_SRC}" ] && [ "${EXISTING_DATA}" -eq 0 ]; then
 fi
 
 if [ -n "${BASEQ3_SRC}" ]; then
-    MISSING_PAKS=""
-    for i in 0 1 2 3 4 5 6; do
-        if ! has_pak "${BASEQ3_SRC}" "pak${i}.pk3"; then
-            MISSING_PAKS="${MISSING_PAKS} pak${i}.pk3"
-        fi
-    done
-    if [ -n "${MISSING_PAKS}" ]; then
-        output "ERROR Quake 3 game data incomplete: missing${MISSING_PAKS} in baseq3. Copy pak0.pk3..pak6.pk3 from your Quake 3 copy; pak7.pk3 and pak8.pk3 are included with the mod." 4
+    if ! has_pak "${BASEQ3_SRC}" "pak0.pk3"; then
+        output "ERROR Quake 3 game data incomplete: missing pak0.pk3 in baseq3. Copy pak0.pk3 from your retail Quake 3 copy; pak1..pak8 are included with the mod." 4
         installationTerminated
     fi
 fi
@@ -305,9 +299,9 @@ if [ -n "${MISSIONPACK_SRC}" ]; then
     fi
 fi
 
-# Point-release pak7/pak8 are bundled with the mod; add them if missing.
-for name in pak7.pk3 pak8.pk3; do
-    if [ -f "${BUNDLED_Q3}/${name}" ] && ! has_pak "${INSTALLATION_DIR}/baseq3" "${name}"; then
+# Point-release pak1..pak8 are bundled with the mod; install them over user copies.
+for name in pak1.pk3 pak2.pk3 pak3.pk3 pak4.pk3 pak5.pk3 pak6.pk3 pak7.pk3 pak8.pk3; do
+    if [ -f "${BUNDLED_Q3}/${name}" ]; then
         if ! cp -f "${BUNDLED_Q3}/${name}" "${INSTALLATION_DIR}/baseq3/"; then
             output "ERROR Failed to copy bundled ${name}" 3
             installationTerminated

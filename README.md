@@ -10,21 +10,19 @@ Version: **1.0**
 - FMods Tools **3.5** or newer
 - **Custom Apps Loader**
 - FAT32 USB stick
-- Your own copy of **Quake 3** game data (the package does **not**
-  include original game data)
+- Your own copy of **Quake 3** game data (the package includes the free
+  1.32 point-release paks, but does **not** include retail `pak0.pk3`)
 
 ## Where to copy the game data
 
-Copy `pak0.pk3` .. `pak6.pk3` from your `baseq3` folder into:
+Copy `pak0.pk3` from your retail `baseq3` folder into:
 
 ```
 SyncMyMod/files/game_data/ioquake3/baseq3/
   pak0.pk3
-  ...
-  pak6.pk3
 ```
 
-`pak7.pk3` and `pak8.pk3` from the free Quake 3 1.32 point release are
+`pak1.pk3` .. `pak8.pk3` from the free Quake 3 1.32 point release are
 already included in the package under
 `SyncMyMod/files/game_data/ioquake3/baseq3/` and installed automatically.
 Filenames are matched case-insensitively by the game and installer, but
@@ -122,7 +120,8 @@ SyncMyMod/
     engine/engine.tar.gz
     game_data/ioquake3/
       baseq3/.gitkeep
-      baseq3/pak7.pk3
+      baseq3/pak1.pk3
+      ...
       baseq3/pak8.pk3
       missionpack/.gitkeep
 ```
