@@ -88,6 +88,11 @@ installationTerminated() {
     exit 0
 }
 
+has_pak() {
+    [ -d "$1" ] || return 1
+    ls "$1" 2>/dev/null | grep -qi "^$2\$"
+}
+
 copy_baseq3() {
     src="$1"
     dst="$2"
@@ -150,7 +155,7 @@ fi
 ###############################################################################
 
 EXISTING_DATA=0
-if [ -f "${INSTALLATION_DIR}/baseq3/pak0.pk3" ]; then
+if has_pak "${INSTALLATION_DIR}/baseq3" "pak0.pk3"; then
     EXISTING_DATA=1
 fi
 
@@ -161,7 +166,7 @@ for cand in \
     "${GAME_DATA_DIR}/Quake III Arena/baseq3" \
     "${GAME_DATA_DIR}/Quake 3 Arena/baseq3"
 do
-    if [ -f "${cand}/pak0.pk3" ]; then
+    if has_pak "${cand}" "pak0.pk3"; then
         BASEQ3_SRC="${cand}"
         break
     fi
@@ -170,6 +175,19 @@ done
 if [ -z "${BASEQ3_SRC}" ] && [ "${EXISTING_DATA}" -eq 0 ]; then
     output "ERROR Quake 3 game data not found. Copy your baseq3/pak*.pk3 files into SyncMyMod/files/game_data/ioquake3/baseq3/ and reinstall." 4
     installationTerminated
+fi
+
+if [ -n "${BASEQ3_SRC}" ]; then
+    MISSING_PAKS=""
+    for i in 0 1 2 3 4 5 6 7 8; do
+        if ! has_pak "${BASEQ3_SRC}" "pak${i}.pk3"; then
+            MISSING_PAKS="${MISSING_PAKS} pak${i}.pk3"
+        fi
+    done
+    if [ -n "${MISSING_PAKS}" ]; then
+        output "ERROR Quake 3 game data incomplete: missing${MISSING_PAKS} in baseq3. pak0..pak6 are from retail Quake 3; pak7.pk3 and pak8.pk3 are from the free 1.32 point release." 4
+        installationTerminated
+    fi
 fi
 
 MISSIONPACK_SRC=""

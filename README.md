@@ -25,8 +25,10 @@ SyncMyMod/files/game_data/ioquake3/baseq3/
   pak8.pk3
 ```
 
-`baseq3` must contain at least `pak0.pk3` (the complete retail set is
-`pak0.pk3`..`pak8.pk3`).
+`baseq3` must contain `pak0.pk3` .. `pak8.pk3`. `pak7.pk3` and `pak8.pk3`
+are part of the free Quake 3 1.32 point release and are required by
+ioquake3. Filenames are matched case-insensitively by the game, but
+lowercase `pak*.pk3` is recommended.
 
 Optional: if you own **Quake III: Team Arena**, copy its `missionpack`
 folder to:
