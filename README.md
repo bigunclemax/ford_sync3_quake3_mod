@@ -101,6 +101,9 @@ left untouched.
   reused on subsequent launches.
 - `home` is persistent (`/fs/images/fmods_apps_data/ioquake3/home/`), so
   settings survive reboots and updates.
+- A Quake 3 splash image is shown while GLSL shaders are compiled on
+  first launch; `seta com_introplayed 1` skips the intro movie (the id
+  logo is still shown).
 - ioquake3 is licensed under the GNU General Public License v2.
 
 ## Package contents
